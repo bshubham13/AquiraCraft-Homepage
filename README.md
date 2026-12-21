@@ -33,6 +33,25 @@ Mobile performance is a design requirement, not an afterthought.
 Work in progress. Design and content are evolving; prices and contact
 details live in one editable data file.
 
+## Development
+
+The source app lives in `web/` (Vite + React + TypeScript + Tailwind v4).
+The build writes the static site to the repository root (`index.html` and
+`assets/`) because GitHub Pages serves this repo from `main` / root.
+
+```bash
+cd web
+npm install
+npm run dev      # local dev server
+npm run build    # production build → repo root
+npm run lint
+```
+
+- Prices, links, FAQ and contact details: `web/src/data/site.ts`
+- Page sections: `web/src/components/`
+- Spark particle engine: `web/src/lib/sparkEngine.ts`
+- Silk WebGL background: `web/src/components/SilkBackground.tsx`
+
 ## Author
 
 Built by **Shubham Bhosale** — Java Backend Engineer and creator,
