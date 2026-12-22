@@ -5,18 +5,67 @@
   padding-block: clamp(5rem, 10vw, 8.5rem);
   text-align: center;
   color: #fff1e0;
-  background: radial-gradient(75% 55% at 50% 30%, #5a1a33 0%, #35101f 42%, #1f0812 78%, #170510 100%);
+  background: radial-gradient(80% 60% at 50% 24%, #3a1224 0%, #290b19 42%, #1c0713 76%, #14040e 100%);
+  transition: background 1.2s ease;
 }
 .final-cta::before {
   content: '';
   position: absolute;
   inset: 0;
+  opacity: 0.4;
+  transition: opacity 1.1s ease;
   background: radial-gradient(40% 30% at 50% 20%, rgba(255, 180, 110, 0.22), transparent 70%);
   pointer-events: none;
 }
-.final-dust {
-  opacity: 0.9;
+.final-cta.is-lit::before {
+  opacity: 1;
 }
+.final-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background:
+    radial-gradient(50% 44% at 50% 30%, rgba(255, 198, 126, 0.5) 0%, rgba(255, 150, 96, 0.2) 42%, transparent 72%),
+    radial-gradient(92% 72% at 50% 62%, rgba(176, 44, 74, 0.3), transparent 72%);
+}
+.final-cta.is-lit .final-glow {
+  opacity: 1;
+}
+
+.final-dust {
+  opacity: 0.85;
+}
+
+/* sparks gather into a heart after the lantern is lit */
+.final-emblem {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: clamp(1.2rem, 4vw, 3rem);
+  width: min(560px, 92vw);
+  height: min(430px, 78vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: emblemIn 0.6s ease both;
+}
+.final-emblem canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@keyframes emblemIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .final-inner {
   position: relative;
   z-index: 2;
@@ -25,6 +74,8 @@
   align-items: center;
   gap: 1.05rem;
 }
+
+/* ---------- the lantern: starts unlit, lights on first tap ---------- */
 
 .lantern {
   position: relative;
@@ -39,39 +90,112 @@
 .lantern:hover {
   transform: translateY(-3px);
 }
+.lantern::before {
+  /* a soft tap ripple while it is still dark */
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 52%;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 210, 160, 0.4);
+  transform: translate(-50%, -50%);
+  animation: tapRipple 3s ease-out infinite;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.lantern.is-lit::before {
+  opacity: 0;
+  animation: none;
+}
+@keyframes tapRipple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+}
+
 .lantern-halo {
   position: absolute;
   z-index: 0;
-  width: 360px;
-  height: 360px;
+  width: 380px;
+  height: 380px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 190, 110, 0.5) 0%, rgba(255, 140, 90, 0.2) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(255, 190, 110, 0.55) 0%, rgba(255, 140, 90, 0.22) 38%, transparent 68%);
   filter: blur(14px);
-  opacity: 0.8;
-  transform: scale(0.85);
+  opacity: 0;
+  transform: scale(0.55);
   transition:
     opacity 0.9s ease,
-    transform 1.1s var(--ease-expo);
+    transform 1.3s var(--ease-expo);
   pointer-events: none;
 }
 .lantern.is-lit .lantern-halo {
   opacity: 1;
-  transform: scale(1.12);
+  transform: scale(1.15);
 }
+
 .lantern-svg {
   position: relative;
   z-index: 1;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 26px rgba(255, 170, 90, 0.5));
-  transition: filter 0.7s ease;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+  transition: filter 0.9s ease;
 }
 .lantern.is-lit .lantern-svg {
-  filter: drop-shadow(0 0 46px rgba(255, 190, 110, 0.85));
+  filter: drop-shadow(0 0 46px rgba(255, 190, 110, 0.9));
+  animation: lanternPop 0.85s var(--ease-expo);
 }
+@keyframes lanternPop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lantern-glass--dark {
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+.lantern-glass--lit {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.lantern.is-lit .lantern-glass--dark {
+  opacity: 0;
+}
+.lantern.is-lit .lantern-glass--lit {
+  opacity: 1;
+}
+
 .lantern-flame {
+  opacity: 0;
   transform-origin: 60px 112px;
-  animation: flameFlicker 2.6s ease-in-out infinite;
+  transform: scale(0.5);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s var(--ease-expo);
+}
+.lantern.is-lit .lantern-flame {
+  opacity: 1;
+  transform: scale(1);
+  animation: flameFlicker 2.6s ease-in-out 0.9s infinite;
 }
 @keyframes flameFlicker {
   0%,
@@ -82,6 +206,7 @@
     transform: scale(1.06, 0.95);
   }
 }
+
 .lantern-sparks {
   position: absolute;
   inset: 0;
@@ -90,11 +215,11 @@
 }
 .lantern-sparks .ls {
   position: absolute;
-  bottom: 34%;
+  bottom: 38%;
   border-radius: 50%;
   background: #ffd98f;
   box-shadow: 0 0 10px 2px rgba(255, 200, 120, 0.7);
-  animation: lsRise 1.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lsRise 2.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .ls-2 {
   background: #ff9fb4;
@@ -130,16 +255,20 @@
   max-width: 30rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(255, 234, 216, 0.82);
+  color: rgba(255, 236, 220, 0.88);
 }
 .final-btn {
   margin-top: 0.9rem;
 }
 .final-hint {
   margin-top: 0.5rem;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 230, 208, 0.72);
+  color: rgba(255, 230, 208, 0.86);
+  transition: color 0.6s ease;
+}
+.final-hint.is-lit {
+  color: #ffd7a4;
 }

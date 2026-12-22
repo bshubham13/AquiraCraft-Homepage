@@ -16,7 +16,7 @@ export function scrollToHash(hash: string) {
   const el = document.querySelector(hash)
   if (!el) return
   if (lenisInstance) {
-    lenisInstance.scrollTo(el as HTMLElement, { offset: -72, duration: 1.35, force: true })
+    lenisInstance.scrollTo(el as HTMLElement, { offset: -84, duration: 1.35, force: true })
   } else {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }

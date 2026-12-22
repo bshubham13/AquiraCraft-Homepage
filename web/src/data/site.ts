@@ -11,13 +11,29 @@ export const site = {
   title: 'AquiraCraft — A celebration they can open',
   description:
     'AquiraCraft crafts personal, interactive celebration experiences — one private link someone you love opens, explores and remembers.',
-  url: 'https://bshubham13.github.io/AquiraCraft-Homepage/',
-  // PLACEHOLDER — replace with the real inbox
-  email: 'hello@aquicraft.com',
-  author: 'Shubham Bhosale',
-  github: 'https://github.com/bshubham13',
-  portfolio: 'https://shubham-bhosale-portfolio.pages.dev',
+  email: 'aquiracraft@gmail.com',
 }
+
+/** Build a mailto link to the AquiraCraft inbox with a readable subject (and optional body). */
+export function mailto(subject: string, body = '') {
+  const query = [`subject=${encodeURIComponent(subject)}`]
+  if (body) query.push(`body=${encodeURIComponent(body)}`)
+  return `mailto:${site.email}?${query.join('&')}`
+}
+
+/** Prefilled subjects, one per real action on the page. */
+export const subjects = {
+  birthday: 'I want a Birthday Experience',
+  valentine: "I want a Valentine's Week experience",
+  general: 'I want an AquiraCraft celebration',
+  custom: 'A custom AquiraCraft celebration',
+  question: 'A question about AquiraCraft',
+  comingSoon: 'Tell me when the next AquiraCraft experience is ready',
+  idea: 'My idea for AquiraCraft',
+}
+
+/** Opening line for the "Share your idea" mail so the idea arrives in one tap. */
+export const ideaBody = 'Hi AquiraCraft, my idea is: '
 
 export const nav = [
   { label: 'Experiences', href: '#experiences' },
@@ -32,9 +48,15 @@ export type Experience = {
   kicker: string
   tagline: string
   description: string
+  /** The real, live product. Preview buttons open this in a new tab. */
   previewUrl: string
-  /** "Create" opens the personalization studio preview on this page. */
-  createHref: string
+  /** Subject used when the "Create" button opens the AquiraCraft inbox. */
+  enquiry: string
+  /** Real screenshot of the live product, stored in web/public/shots. */
+  shot: string
+  shotAlt: string
+  /** Optional portrait crop of the live product for narrow screens. */
+  shotMobile?: string
   /** PLACEHOLDER — set the real starting price, e.g. '₹1,499' */
   priceFrom: string
   duration: string
@@ -50,9 +72,11 @@ export const experiences: Experience[] = [
     kicker: 'Live · Birthday',
     tagline: 'A birthday gift, made personal.',
     description:
-      'A birthday journey built around one person — their name in golden light, the moments you chose, and a finale that feels like the whole room singing.',
+      'A birthday studio and nineteen interactive worlds built around one person — their name in golden light, the moments you chose, and a finale that feels like the whole room singing.',
     previewUrl: 'https://wishora.aquicraft.workers.dev/',
-    createHref: '#studio',
+    enquiry: subjects.birthday,
+    shot: 'shots/birthday-studio.webp',
+    shotAlt: 'The live Birthday Experience studio: cream and plum screens with golden sparkles and nineteen interactive worlds.',
     priceFrom: '₹—',
     duration: '≈ 2 min per world · 19 worlds to choose from',
     inside: [
@@ -71,7 +95,10 @@ export const experiences: Experience[] = [
     description:
       'Eight small romantic universes, one for each day — Rose Day to the 14th — written by you, experienced by them, one quiet surprise at a time.',
     previewUrl: 'https://aquira-valentine-week.aquicraft.workers.dev/',
-    createHref: '#studio',
+    enquiry: subjects.valentine,
+    shot: 'shots/valentine-wide.webp',
+    shotAlt: "The live Valentine's Week opening screen: deep wine background, editorial serif and rose-pink accents.",
+    shotMobile: 'shots/valentine-mobile.webp',
     priceFrom: '₹—',
     duration: '8 days · 8 experiences · 07 Feb → 14 Feb',
     inside: [
@@ -81,6 +108,28 @@ export const experiences: Experience[] = [
     ],
     theme: 'wine',
     motif: '07 — 14',
+  },
+]
+
+/** The short three-beat opening a recipient actually lives through. */
+export const beats = [
+  {
+    n: '01',
+    title: 'The envelope',
+    body: 'A sealed note arrives, one quiet golden seal. Nothing else, no noise.',
+    tag: 'Sealed',
+  },
+  {
+    n: '02',
+    title: 'Light escapes',
+    body: 'One tap and the seal gives way — warm light spills out and the page begins to glow.',
+    tag: 'One tap',
+  },
+  {
+    n: '03',
+    title: 'The real product opens',
+    body: 'Their world unfolds, exactly as it will for them. Not a mockup — the live thing.',
+    tag: 'Live',
   },
 ]
 
@@ -135,19 +184,6 @@ export const anatomy = [
   },
 ]
 
-export const studioThemes = [
-  { id: 'terracotta', label: 'Terracotta', color: '#c2573a', glow: '#f0a070' },
-  { id: 'rose', label: 'Deep rose', color: '#be2a55', glow: '#ff8fae' },
-  { id: 'plum', label: 'Wine plum', color: '#4b1630', glow: '#c96a86' },
-  { id: 'gold', label: 'Golden', color: '#b17a26', glow: '#f5cd7a' },
-]
-
-export const studioDefaults = {
-  name: 'Aanya',
-  date: '2026-12-24',
-  message: 'You make ordinary days feel like celebrations.',
-}
-
 export const packages = [
   {
     id: 'birthday',
@@ -163,7 +199,7 @@ export const packages = [
       'Delivered within 48 hours', // PLACEHOLDER — real delivery window
       'One gentle revision pass',
     ],
-    cta: { label: 'Create a birthday', href: '#studio' },
+    cta: { label: 'Create a birthday', subject: subjects.birthday },
     featured: false,
   },
   {
@@ -180,7 +216,7 @@ export const packages = [
       'Delivered within 48 hours', // PLACEHOLDER — real delivery window
       'One gentle revision pass',
     ],
-    cta: { label: 'Create their week', href: '#studio' },
+    cta: { label: 'Create their week', subject: subjects.valentine },
     featured: false,
   },
 ]
@@ -214,12 +250,18 @@ export const faqs = [
   },
 ]
 
+export const ideas = {
+  eyebrow: 'Share your ideas',
+  title: 'A celebration we have not made yet?',
+  line: 'Tell us the moment you want to turn into something they can open.',
+  cta: 'Share your idea',
+}
+
 export const footer = {
   blurb: 'Interactive celebration experiences, crafted with emotion.',
   explore: [
     { label: 'Experiences', href: '#experiences' },
     { label: 'How it works', href: '#how-it-works' },
-    { label: 'Personalization studio', href: '#studio' },
     { label: 'Pricing', href: '#pricing' },
     { label: 'FAQ', href: '#faq' },
   ],

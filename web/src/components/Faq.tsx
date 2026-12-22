@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { faqs, site } from '../data/site'
+import { faqs, site, mailto, subjects } from '../data/site'
 import Reveal from './Reveal'
 import './sections.css'
 
@@ -18,7 +18,7 @@ export default function Faq() {
             <p className="lead">
               If your question is not here, write to us. A real person replies — usually the same day.
             </p>
-            <a className="link-quiet faq-mail" href={`mailto:${site.email}`}>
+            <a className="link-quiet faq-mail" href={mailto(subjects.question)}>
               {site.email}
             </a>
           </div>

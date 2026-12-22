@@ -4,8 +4,8 @@
   --color-cream: #fbf4ea;
   --color-cream-deep: #f4e6d5;
   --color-ink: #352536;
-  --color-ink-soft: #6f5b6c;
-  --color-ink-faint: #9b8794;
+  --color-ink-soft: #5e4a5c;
+  --color-ink-faint: #746170;
   --color-terracotta: #c2573a;
   --color-rose: #be2a55;
   --color-plum: #35101f;
@@ -116,6 +116,11 @@
   }
 }
 
+/* the floating glass nav never covers a section heading */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 /* ---------- typography helpers ---------- */
 
 .display-1 {
@@ -149,11 +154,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-terracotta);
+  color: #a8452b;
 }
 .lead {
   font-size: clamp(1rem, 1.15vw, 1.075rem);

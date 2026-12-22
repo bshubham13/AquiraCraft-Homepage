@@ -1,4 +1,4 @@
-import { footer, site } from '../data/site'
+import { footer, site, mailto, subjects } from '../data/site'
 import './footer.css'
 
 export default function Footer() {
@@ -23,9 +23,6 @@ export default function Footer() {
               </span>
             </a>
             <p className="footer-blurb">{footer.blurb}</p>
-            <p className="footer-by">
-              Crafted by {site.author} · Pune, India
-            </p>
           </div>
 
           <div className="footer-col">
@@ -43,17 +40,13 @@ export default function Footer() {
             <span className="footer-h">Say hello</span>
             <ul>
               <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={mailto(subjects.question)}>{site.email}</a>
               </li>
               <li>
-                <a href={site.github} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
+                <a href={mailto(subjects.general)}>Create a surprise</a>
               </li>
               <li>
-                <a href={site.portfolio} target="_blank" rel="noopener noreferrer">
-                  Portfolio
-                </a>
+                <a href="#ideas">Share an idea</a>
               </li>
             </ul>
           </div>

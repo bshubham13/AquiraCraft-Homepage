@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent as ReactMouseEvent } from 'react'
-import { nav, site } from '../data/site'
+import { nav, site, mailto, subjects } from '../data/site'
 import { getLenis, scrollToHash } from '../hooks/useLenis'
 import './nav.css'
 
@@ -71,7 +71,7 @@ export default function Nav() {
           </ul>
 
           <div className="nav-right">
-            <a className="nav-cta" href="#studio">
+            <a className="nav-cta" href={mailto(subjects.general)}>
               Create a surprise
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2 10 10 2M4.2 2H10v5.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -104,14 +104,14 @@ export default function Nav() {
                 </li>
               ))}
             </ul>
-            <a className="btn btn-primary nav-sheet-cta" href="#studio" onClick={(e) => goFromSheet(e, '#studio')}>
+            <a className="btn btn-primary nav-sheet-cta" href={mailto(subjects.general)} onClick={() => setOpen(false)}>
               Create a surprise
               <svg className="arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
                 <path d="M2.5 7.5h9M8 3.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
             <p className="nav-sheet-note">
-              A question first? <a href={`mailto:${site.email}`}>{site.email}</a>
+              A question first? <a href={mailto(subjects.question)}>{site.email}</a>
             </p>
           </nav>
         </div>

@@ -1,4 +1,4 @@
-import { packages, pricingNotes, site } from '../data/site'
+import { packages, pricingNotes, mailto, subjects } from '../data/site'
 import Reveal from './Reveal'
 import './sections.css'
 
@@ -47,7 +47,7 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <a className="btn btn-primary price-cta" href={p.cta.href}>
+              <a className="btn btn-primary price-cta" href={mailto(p.cta.subject)}>
                 {p.cta.label}
                 <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path
@@ -86,10 +86,7 @@ export default function Pricing() {
               month.
             </p>
           </div>
-          <a
-            className="btn btn-ghost"
-            href={`mailto:${site.email}?subject=${encodeURIComponent('A custom AquiraCraft celebration')}`}
-          >
+          <a className="btn btn-ghost" href={mailto(subjects.custom)}>
             Write to us
             <svg className="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path

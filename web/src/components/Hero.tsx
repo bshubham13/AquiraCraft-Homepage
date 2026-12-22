@@ -1,56 +1,37 @@
-import { useLayoutEffect, useRef } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SilkBackground from './SilkBackground'
-import PhoneDemo from './PhoneDemo'
-import Magnetic from './Magnetic'
 import SparkDust from './SparkDust'
-import { scrollToHash } from '../hooks/useLenis'
+import { experiences, mailto, subjects } from '../data/site'
 import './hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-type HeroProps = {
-  name: string
-  demoName: string
-  nameTick: number
-  onNameChange: (v: string) => void
-  reduced: boolean
-}
+/** Base-path aware public asset URL. */
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
-export default function Hero({ name, demoName, nameTick, onNameChange, reduced }: HeroProps) {
+const heroWords = ['A', 'celebration', 'they', 'can']
+
+export default function Hero({ reduced }: { reduced: boolean }) {
   const rootRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const rigRef = useRef<HTMLDivElement>(null)
   const quickRef = useRef<{ rx: gsap.QuickToFunc; ry: gsap.QuickToFunc } | null>(null)
 
-  /* ---------- entrance choreography + scroll parallax ---------- */
+  const birthday = experiences[0]
+  const valentine = experiences[1]
+
+  /* ---------- gentle scroll parallax (no pinning, no scroll-jacking) ---------- */
   useLayoutEffect(() => {
     if (reduced) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.08 })
-      tl.fromTo('.hero-eyebrow', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8 })
-        .fromTo('.hero-title', { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.15 }, '-=0.55')
-        .fromTo('.hero-sub', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.9 }, '-=0.8')
-        .fromTo('.hero-pill', { autoAlpha: 0, y: 18, scale: 0.98 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9 }, '-=0.7')
-        .fromTo('.hero-pill-hint', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, '-=0.5')
-        .fromTo('.hero-ctas', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, '-=0.6')
-        .fromTo('.hero-facts', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, '-=0.55')
-        .fromTo(
-          '.phone-rig',
-          { autoAlpha: 0, y: 56, scale: 0.94, rotationY: -9 },
-          { autoAlpha: 1, y: 0, scale: 1, rotationY: 0, duration: 1.35 },
-          0.22,
-        )
-      tl.fromTo('.chip', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, '-=0.55')
-
       gsap.to('.hero-stage', {
-        y: -46,
+        y: -40,
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
       })
     }, rootRef)
-
     return () => ctx.revert()
   }, [reduced])
 
@@ -61,23 +42,21 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
     if (!rig || !stage) return
     if (!quickRef.current) {
       quickRef.current = {
-        rx: gsap.quickTo(rig, 'rotationX', { duration: 0.7, ease: 'power3' }),
-        ry: gsap.quickTo(rig, 'rotationY', { duration: 0.7, ease: 'power3' }),
+        rx: gsap.quickTo(rig, 'rotationX', { duration: 0.8, ease: 'power3' }),
+        ry: gsap.quickTo(rig, 'rotationY', { duration: 0.8, ease: 'power3' }),
       }
     }
     const r = stage.getBoundingClientRect()
     const px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)))
     const py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)))
-    quickRef.current.ry(px * 6)
-    quickRef.current.rx(py * -5)
+    quickRef.current.ry(px * 5)
+    quickRef.current.rx(py * -4)
   }
 
   const onStageLeave = () => {
     quickRef.current?.rx(0)
     quickRef.current?.ry(0)
   }
-
-  const shownName = demoName.trim() || 'Aanya'
 
   return (
     <section ref={rootRef} className="hero" id="top">
@@ -86,7 +65,7 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
       <div className="hero-glow hero-glow-b" aria-hidden="true" />
       {!reduced && (
         <div className="hero-dust">
-          <SparkDust preset="light" count={40} reduced={reduced} />
+          <SparkDust preset="light" count={38} reduced={reduced} />
         </div>
       )}
 
@@ -98,7 +77,25 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
           </p>
 
           <h1 className="display-1 hero-title">
-            A celebration they can <em className="serif-it hero-em">open</em>, not just receive.
+            {heroWords.map((w, i) => (
+              <Fragment key={w}>
+                <span className="wr" style={{ ['--i' as string]: i }}>
+                  {w}
+                </span>{' '}
+              </Fragment>
+            ))}
+            <em className="serif-it hero-em wr" style={{ ['--i' as string]: 4 }}>
+              open,
+            </em>{' '}
+            <span className="wr" style={{ ['--i' as string]: 5 }}>
+              not
+            </span>{' '}
+            <span className="wr" style={{ ['--i' as string]: 6 }}>
+              just
+            </span>{' '}
+            <span className="wr" style={{ ['--i' as string]: 7 }}>
+              receive.
+            </span>
           </h1>
 
           <p className="lead hero-sub">
@@ -106,49 +103,18 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
             open it, explore it, and remember it.
           </p>
 
-          <form
-            className="hero-pill glass"
-            onSubmit={(e) => {
-              e.preventDefault()
-              scrollToHash('#studio')
-            }}
-          >
-            <svg className="hero-pill-spark" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M9 0.8c.5 4.3 3.9 7.7 8.2 8.2-4.3.5-7.7 3.9-8.2 8.2C8.5 12.3 5.1 8.9.8 8.4 5.1 7.9 8.5 4.5 9 .8Z"
-                fill="currentColor"
-              />
-            </svg>
-            <label htmlFor="hero-name" className="sr-only">
-              Who is this for?
-            </label>
-            <input
-              id="hero-name"
-              className="hero-pill-input"
-              value={name}
-              onChange={(e) => onNameChange(e.target.value)}
-              placeholder="Who is this for?"
-              maxLength={18}
-              autoComplete="off"
-              spellCheck={false}
-            />
-            <button type="submit" className="hero-pill-go" aria-label="See their preview">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 8h10M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </form>
-          <p className="hero-pill-hint">Type a name — watch the sparks spell it.</p>
-
           <div className="hero-ctas">
-            <Magnetic>
-              <a className="btn btn-primary" href="#studio">
-                Create theirs — see a live preview
-                <svg className="arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
-                  <path d="M2.5 7.5h9M8 3.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </Magnetic>
+            <a
+              className="btn btn-primary"
+              href={birthday.previewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open the live Birthday preview
+              <svg className="arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5h9M8 3.5l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
             <a className="link-quiet" href="#experiences">
               Explore experiences
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -156,6 +122,20 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
               </svg>
             </a>
           </div>
+
+          <p className="hero-live-links">
+            Also live:
+            <a href={valentine.previewUrl} target="_blank" rel="noopener noreferrer">
+              Valentine&rsquo;s Week preview
+              <svg width="11" height="11" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <path d="M3 10 10 3M4.6 3H10v5.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <span className="hero-live-sep" aria-hidden="true">
+              ·
+            </span>
+            <a href={mailto(subjects.general)}>Start a celebration</a>
+          </p>
 
           <ul className="hero-facts">
             <li>One private link</li>
@@ -166,18 +146,68 @@ export default function Hero({ name, demoName, nameTick, onNameChange, reduced }
 
         <div className="hero-stage" ref={stageRef} onPointerMove={onStageMove} onPointerLeave={onStageLeave}>
           <div className="hero-orbit" aria-hidden="true" />
-          <div className="phone-rig" ref={rigRef}>
-            <div className="phone">
-              <div className="phone-inner">
-                <PhoneDemo name={demoName} nameTick={nameTick} reduced={reduced} />
-              </div>
-            </div>
-            <div className="chip chip-live glass">
-              <span className="chip-dot" aria-hidden="true" />
-              Live preview
-            </div>
-            <div className="chip chip-name glass">
-              Made for <strong>{shownName}</strong>
+          <div className="hero-rig" ref={rigRef}>
+            <div className="hero-rig-in">
+              {/* Real screenshot of the live Birthday Experience — links to the live product. */}
+              <a
+                className="shot-phone"
+                href={birthday.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the live Birthday Experience preview in a new tab"
+              >
+                <span className="shot-phone-frame">
+                  <img
+                    className="shot-phone-img"
+                    src={asset(birthday.shot)}
+                    alt={birthday.shotAlt}
+                    width={780}
+                    height={1688}
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                  <span className="shot-phone-gloss" aria-hidden="true" />
+                </span>
+                <span className="shot-open">
+                  <span className="chip-dot" aria-hidden="true" />
+                  Open live preview
+                  <svg width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                    <path d="M3 10 10 3M4.6 3H10v5.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </a>
+
+              {/* Second live product, smaller and behind — same honesty, different identity. */}
+              <a
+                className="shot-card glass"
+                href={valentine.previewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the live Valentine's Week preview in a new tab"
+              >
+                <img
+                  className="shot-card-img"
+                  src={asset(valentine.shot)}
+                  alt={valentine.shotAlt}
+                  width={1536}
+                  height={1140}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="shot-card-foot">
+                  <span>
+                    Valentine&rsquo;s Week <em>· live</em>
+                  </span>
+                  <svg width="11" height="11" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                    <path d="M3 10 10 3M4.6 3H10v5.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </a>
+
+              <span className="chip chip-live glass">
+                <span className="chip-dot" aria-hidden="true" />
+                Live now — the real product
+              </span>
             </div>
           </div>
         </div>
